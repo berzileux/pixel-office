@@ -23,16 +23,16 @@
         "Top 5 customers? Easy.",
         "JOINs are my cardio."
       ],
-      "model": "Mage",
-      "hide": [
-        "Hat"
-      ],
-      "hold": "spellbook_open",
       "look": {
         "hairStyle": "short",
         "shirt": "#3b82f6",
         "accessory": "headset"
-      }
+      },
+      "model": "Mage",
+      "hide": [
+        "Hat"
+      ],
+      "hold": "spellbook_open"
     },
     {
       "id": "acme-frontend",
@@ -52,15 +52,15 @@
         "Cart conversion up.",
         "Pixel-perfect, darling."
       ],
-      "model": "Ranger",
-      "hide": [
-        "Quiver"
-      ],
       "look": {
         "hairStyle": "long",
         "shirt": "#ec4899",
         "hair": "#3b2314"
-      }
+      },
+      "model": "Ranger",
+      "hide": [
+        "Quiver"
+      ]
     },
     {
       "id": "acme-backend",
@@ -80,15 +80,14 @@
         "Indexes, always indexes.",
         "Who touched prod?"
       ],
-      "model": "Knight",
-      "hide": [
-        "HelmetVisor"
-      ],
       "look": {
         "hairStyle": "bald",
         "shirt": "#b45309",
         "accessory": "glasses"
-      }
+      },
+      "model": "Skeleton_Warrior",
+      "hide": [],
+      "hold": "Skeleton_Blade"
     },
     {
       "id": "keystory",
@@ -106,11 +105,11 @@
         "Your 'q' key is weak.",
         "Call me Ishmael..."
       ],
-      "model": "Rogue",
       "look": {
         "hairStyle": "bun",
         "shirt": "#10b981"
-      }
+      },
+      "model": "Rogue"
     },
     {
       "id": "letter-duel",
@@ -128,13 +127,13 @@
         "Triple word score.",
         "Best of three?"
       ],
-      "model": "Barbarian",
-      "hold": "mug_full",
       "look": {
         "hairStyle": "spiky",
         "shirt": "#f59e0b",
         "hair": "#f4d35e"
-      }
+      },
+      "model": "Barbarian",
+      "hold": "mug_full"
     },
     {
       "id": "clojure-ai-pack",
@@ -153,17 +152,17 @@
         "Parens all the way down.",
         "Fresh release is out."
       ],
-      "model": "Rogue_Hooded",
-      "hide": [
-        "Mask"
-      ],
-      "hold": "wand",
       "cta": "Download for VS Code",
       "look": {
         "hairStyle": "cap",
         "shirt": "#6366f1",
         "accent": "#ef4444"
-      }
+      },
+      "model": "Rogue_Hooded",
+      "hide": [
+        "Mask"
+      ],
+      "hold": "wand"
     },
     {
       "id": "sentiment",
@@ -183,16 +182,14 @@
         "10/10 vibes.",
         "Reading the room..."
       ],
-      "model": "Mage",
-      "hide": [
-        "Hat"
-      ],
-      "hold": "wand",
       "look": {
         "hairStyle": "spiky",
         "shirt": "#14b8a6",
         "accessory": "glasses"
-      }
+      },
+      "model": "Skeleton_Mage",
+      "hide": [],
+      "hold": "Skeleton_Staff"
     },
     {
       "id": "planledger",
@@ -212,17 +209,17 @@
         "Room 3: 12.4 m\u00b2, checked.",
         "Failures shown, not hidden."
       ],
+      "look": {
+        "hairStyle": "short",
+        "shirt": "#64748b",
+        "hair": "#9e9e9e"
+      },
       "model": "Knight",
       "hide": [
         "Helmet",
         "Cape"
       ],
-      "hold": "spellbook_closed",
-      "look": {
-        "hairStyle": "short",
-        "shirt": "#64748b",
-        "hair": "#9e9e9e"
-      }
+      "hold": "spellbook_closed"
     },
     {
       "id": "acme-restaurant",
@@ -240,17 +237,14 @@
         "Which branch, boss?",
         "Grill is fired up!"
       ],
-      "model": "Barbarian",
-      "hide": [
-        "BearHat"
-      ],
-      "hold": "mug_full",
-      "tint": "#f5f5f4",
       "look": {
         "hairStyle": "cap",
         "shirt": "#ffffff",
         "accent": "#e11d48"
-      }
+      },
+      "model": "Skeleton_Minion",
+      "hide": [],
+      "hold": "mug_full"
     },
     {
       "id": "pixel-office",
@@ -271,18 +265,17 @@
         "Click me, I'm the office.",
         "Hiring: more agents."
       ],
-      "model": "Ranger",
-      "hide": [
-        "Quiver",
-        "Cape"
-      ],
-      "hold": "mug_full",
       "look": {
         "hairStyle": "cap",
         "shirt": "#ffd166",
         "accent": "#141722",
         "accessory": "headset"
-      }
+      },
+      "model": "Skeleton_Rogue",
+      "hide": [
+        "Hood"
+      ],
+      "hold": "mug_full"
     }
   ]
 }

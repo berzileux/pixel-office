@@ -5,8 +5,8 @@ import * as SkeletonUtils from '../vendor/addons/utils/SkeletonUtils.js';
 
 // ---------- Constants ----------
 const COLS = 22, ROWS = 14, MAX_AGENTS = 40, CHAR_SCALE = 0.55;
-const MODELS = ['Knight', 'Barbarian', 'Mage', 'Ranger', 'Rogue', 'Rogue_Hooded'];
-const PROPS = ['mug_full', 'mug_empty', 'spellbook_open', 'spellbook_closed', 'wand', 'staff', 'sword_1handed', 'dagger', 'axe_1handed', 'shield_round', 'crossbow_1handed', 'bow', 'smokebomb'];
+const MODELS = ['Knight', 'Barbarian', 'Mage', 'Ranger', 'Rogue', 'Rogue_Hooded', 'Skeleton_Minion', 'Skeleton_Warrior', 'Skeleton_Mage', 'Skeleton_Rogue'];
+const PROPS = ['mug_full', 'mug_empty', 'spellbook_open', 'spellbook_closed', 'wand', 'staff', 'sword_1handed', 'dagger', 'axe_1handed', 'shield_round', 'crossbow_1handed', 'bow', 'smokebomb', 'Skeleton_Staff', 'Skeleton_Blade', 'Skeleton_Axe', 'Skeleton_Crossbow', 'Skeleton_Shield_Small_A'];
 const YAW = {N: Math.PI, S: 0, E: Math.PI / 2, W: -Math.PI / 2};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage = document.getElementById('stage'), overlay = document.getElementById('overlay'), loadingEl = document.getElementById('loading');

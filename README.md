@@ -48,9 +48,9 @@ Append one object to `agents` in `agents.json`. Only `id` and `name` are require
 | `status` | both | `live`, `wip`, `archived` |
 | `cta` | both | Label of the main button. Default "Open live site". |
 | `desk` | both | 0 to 14. Unset agents fill free desks in order; past 15 they wander. |
-| `model` | 3D | `Knight`, `Barbarian`, `Mage`, `Ranger`, `Rogue`, `Rogue_Hooded`. Default: picked from `id`. |
-| `hide` | 3D | Hides character parts whose name contains the word: `Hat`, `Helmet`, `HelmetVisor`, `Cape`, `Quiver`, `Mask`, `BearHat`. |
-| `hold` | 3D | `mug_full`, `mug_empty`, `spellbook_open`, `spellbook_closed`, `wand`, `staff`, `sword_1handed`, `dagger`, `axe_1handed`, `shield_round`, `crossbow_1handed`, `bow`, `smokebomb` |
+| `model` | 3D | `Knight`, `Barbarian`, `Mage`, `Ranger`, `Rogue`, `Rogue_Hooded`, `Skeleton_Minion`, `Skeleton_Warrior`, `Skeleton_Mage`, `Skeleton_Rogue`. Default: picked from `id`. |
+| `hide` | 3D | Hides character parts whose name contains the word: `Hat`, `Helmet`, `HelmetVisor`, `Cape`, `Cloak`, `Hood`, `Quiver`, `Mask`, `BearHat`. |
+| `hold` | 3D | `mug_full`, `mug_empty`, `spellbook_open`, `spellbook_closed`, `wand`, `staff`, `sword_1handed`, `dagger`, `axe_1handed`, `shield_round`, `crossbow_1handed`, `bow`, `smokebomb`, `Skeleton_Staff`, `Skeleton_Blade`, `Skeleton_Axe`, `Skeleton_Crossbow`, `Skeleton_Shield_Small_A` |
 | `tint` | 3D | Hex colour applied to the body. |
 | `look` | 2D | All optional. `hairStyle`: `short`, `long`, `bun`, `spiky`, `bald`, `cap`. `accessory`: `none`, `glasses`, `headset`. Colours as `#rrggbb`. |
 
@@ -112,4 +112,5 @@ Add the A and AAAA records it lists in Cloudflare at `@`, **DNS only** (grey clo
 ## Credits
 
 - Characters and animations: [KayKit Adventurers](https://kaylousberg.com) by Kay Lousberg, CC0 (`assets/LICENSE-KayKit.txt`)
+- Skeleton characters: [KayKit Skeletons](https://kaylousberg.com) by Kay Lousberg, CC0 (`assets/LICENSE-KayKit-Skeletons.txt`)
 - three.js 0.170.0, MIT (`vendor/LICENSE-three.txt`)
