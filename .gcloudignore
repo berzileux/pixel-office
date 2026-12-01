@@ -1,0 +1,6 @@
+.git
+.gitignore
+.gcloudignore
+README.md
+cloudbuild.yaml
+*.zip

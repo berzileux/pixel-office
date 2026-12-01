@@ -1,0 +1,288 @@
+{
+  "site": {
+    "title": "berzileux.space",
+    "subtitle": "Welcome to the office. Click anyone. They'll show you what they built.",
+    "clickBehavior": "card"
+  },
+  "agents": [
+    {
+      "id": "ask-northwind-voice",
+      "name": "Northwind Voice",
+      "role": "Voice to SQL analyst",
+      "description": "Ask the Northwind database a question out loud. It writes the query and answers back.",
+      "url": "https://ask-northwind-voice.berzileux.space/",
+      "repo": "https://github.com/berzileux/ask-northwind-voice",
+      "stack": [
+        "Python",
+        "Gemini",
+        "Cloud Run"
+      ],
+      "status": "live",
+      "quotes": [
+        "Say it, I'll SQL it.",
+        "Top 5 customers? Easy.",
+        "JOINs are my cardio."
+      ],
+      "model": "Mage",
+      "hide": [
+        "Hat"
+      ],
+      "hold": "spellbook_open",
+      "look": {
+        "hairStyle": "short",
+        "shirt": "#3b82f6",
+        "accessory": "headset"
+      }
+    },
+    {
+      "id": "acme-frontend",
+      "name": "Acme Storefront",
+      "role": "Fashion e-commerce UI",
+      "description": "React + Vite storefront for a fashion shop: catalog, cart and checkout flow.",
+      "url": "https://acme-fashion.berzileux.space/",
+      "repo": "https://github.com/berzileux/acme-frontend",
+      "stack": [
+        "React",
+        "Vite",
+        "Cloud Run"
+      ],
+      "status": "live",
+      "quotes": [
+        "New season drop!",
+        "Cart conversion up.",
+        "Pixel-perfect, darling."
+      ],
+      "model": "Ranger",
+      "hide": [
+        "Quiver"
+      ],
+      "look": {
+        "hairStyle": "long",
+        "shirt": "#ec4899",
+        "hair": "#3b2314"
+      }
+    },
+    {
+      "id": "acme-backend",
+      "name": "Acme API",
+      "role": "Spring Boot backend",
+      "description": "Spring Boot + MongoDB Atlas API behind the Acme storefront.",
+      "url": "",
+      "repo": "https://github.com/berzileux/acme-backend",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MongoDB"
+      ],
+      "status": "live",
+      "quotes": [
+        "200 OK.",
+        "Indexes, always indexes.",
+        "Who touched prod?"
+      ],
+      "model": "Knight",
+      "hide": [
+        "HelmetVisor"
+      ],
+      "look": {
+        "hairStyle": "bald",
+        "shirt": "#b45309",
+        "accessory": "glasses"
+      }
+    },
+    {
+      "id": "keystory",
+      "name": "Keystory",
+      "role": "Typing test on literature",
+      "description": "Monkeytype-style typing test built on open-source literature, with a keyboard heatmap of your weak keys.",
+      "url": "https://keystory.berzileux.space/",
+      "repo": "https://github.com/berzileux/keystory",
+      "stack": [
+        "TypeScript"
+      ],
+      "status": "live",
+      "quotes": [
+        "142 wpm, no big deal.",
+        "Your 'q' key is weak.",
+        "Call me Ishmael..."
+      ],
+      "model": "Rogue",
+      "look": {
+        "hairStyle": "bun",
+        "shirt": "#10b981"
+      }
+    },
+    {
+      "id": "letter-duel",
+      "name": "Letter Duel",
+      "role": "Word game",
+      "description": "TODO: one-line description of letter-duel.",
+      "url": "https://letter-duel.berzileux.space/",
+      "repo": "https://github.com/berzileux/letter-duel",
+      "stack": [
+        "JavaScript"
+      ],
+      "status": "live",
+      "quotes": [
+        "En garde!",
+        "Triple word score.",
+        "Best of three?"
+      ],
+      "model": "Barbarian",
+      "hold": "mug_full",
+      "look": {
+        "hairStyle": "spiky",
+        "shirt": "#f59e0b",
+        "hair": "#f4d35e"
+      }
+    },
+    {
+      "id": "clojure-ai-pack",
+      "name": "Clojure AI Pack",
+      "role": "AI tooling",
+      "description": "VS Code extension pack for Clojure AI work. Grab the latest build from GitHub Releases.",
+      "url": "https://github.com/berzileux/clojure-ai-pack/releases",
+      "repo": "https://github.com/berzileux/clojure-ai-pack",
+      "stack": [
+        "JavaScript",
+        "Clojure"
+      ],
+      "status": "live",
+      "quotes": [
+        "(def coffee true)",
+        "Parens all the way down.",
+        "Fresh release is out."
+      ],
+      "model": "Rogue_Hooded",
+      "hide": [
+        "Mask"
+      ],
+      "hold": "wand",
+      "cta": "Download for VS Code",
+      "look": {
+        "hairStyle": "cap",
+        "shirt": "#6366f1",
+        "accent": "#ef4444"
+      }
+    },
+    {
+      "id": "sentiment",
+      "name": "Tone Analyzer",
+      "role": "Gemini sentiment rooms",
+      "description": "Paste a message and get its tone read back by Gemini. Rooms let a group compare reads.",
+      "url": "https://sentiment.berzileux.space/",
+      "repo": "https://github.com/berzileux/sentiment",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Gemini"
+      ],
+      "status": "live",
+      "quotes": [
+        "That sounded passive-aggressive.",
+        "10/10 vibes.",
+        "Reading the room..."
+      ],
+      "model": "Mage",
+      "hide": [
+        "Hat"
+      ],
+      "hold": "wand",
+      "look": {
+        "hairStyle": "spiky",
+        "shirt": "#14b8a6",
+        "accessory": "glasses"
+      }
+    },
+    {
+      "id": "planledger",
+      "name": "PlanLedger",
+      "role": "Floor plan area extraction",
+      "description": "Measured, CPU-only extraction of room areas from 2D floor plan images, with a static results viewer. Free to run, free to host. The point is the measurement, not the demo: every number is compared with a hand-checked value, and failures are shown.",
+      "url": "https://planledger.berzileux.space/",
+      "repo": "https://github.com/berzileux/plan-extraction-eval",
+      "stack": [
+        "Computer vision",
+        "CPU-only",
+        "Static viewer"
+      ],
+      "status": "live",
+      "quotes": [
+        "Measured, not guessed.",
+        "Room 3: 12.4 m\u00b2, checked.",
+        "Failures shown, not hidden."
+      ],
+      "model": "Knight",
+      "hide": [
+        "Helmet",
+        "Cape"
+      ],
+      "hold": "spellbook_closed",
+      "look": {
+        "hairStyle": "short",
+        "shirt": "#64748b",
+        "hair": "#9e9e9e"
+      }
+    },
+    {
+      "id": "acme-restaurant",
+      "name": "Acme Restaurant",
+      "role": "Multi-location restaurant site",
+      "description": "Portfolio demo of a multi-location restaurant web ecosystem. Acme Grill is a fictional brand; all locations, addresses and phone numbers are made up.",
+      "url": "https://acme-restaurant.berzileux.space/",
+      "repo": "https://github.com/berzileux/acme-restaurant",
+      "stack": [
+        "Web"
+      ],
+      "status": "live",
+      "quotes": [
+        "Table for two?",
+        "Which branch, boss?",
+        "Grill is fired up!"
+      ],
+      "model": "Barbarian",
+      "hide": [
+        "BearHat"
+      ],
+      "hold": "mug_full",
+      "tint": "#f5f5f4",
+      "look": {
+        "hairStyle": "cap",
+        "shirt": "#ffffff",
+        "accent": "#e11d48"
+      }
+    },
+    {
+      "id": "pixel-office",
+      "name": "Pixel Office",
+      "role": "This portfolio",
+      "description": "The office you're standing in. A 2D and 3D portfolio where every agent is a project, driven by one agents.json.",
+      "url": "https://berzileux.space/",
+      "repo": "https://github.com/berzileux/pixel-office",
+      "stack": [
+        "three.js",
+        "Canvas",
+        "JavaScript"
+      ],
+      "status": "live",
+      "cta": "You're here",
+      "quotes": [
+        "I'm so meta.",
+        "Click me, I'm the office.",
+        "Hiring: more agents."
+      ],
+      "model": "Ranger",
+      "hide": [
+        "Quiver",
+        "Cape"
+      ],
+      "hold": "mug_full",
+      "look": {
+        "hairStyle": "cap",
+        "shirt": "#ffd166",
+        "accent": "#141722",
+        "accessory": "headset"
+      }
+    }
+  ]
+}
