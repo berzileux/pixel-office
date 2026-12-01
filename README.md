@@ -79,7 +79,7 @@ No inline scripts, so the Content-Security-Policy is `script-src 'self'`. Keep i
 One-time setup:
 
 ```bash
-PROJECT=romana-abc; REGION=us-central1
+PROJECT=<project>; REGION=us-central1
 gcloud artifacts repositories create cloud-run-source-deploy \
   --repository-format=docker --location=$REGION --project=$PROJECT   # skip if it exists
 # Keep only the 3 newest pixel-office images (other services in this repo are untouched)
