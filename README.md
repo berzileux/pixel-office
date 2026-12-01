@@ -2,9 +2,9 @@
 
 [berzileux.space](https://berzileux.space): an office where every employee is a project I shipped. Click an agent to open its card, then visit the live site or the source.
 
-- `/` is the pixel-art office (plain canvas, no dependencies), the default
-- `/3d/` is the 3D office (three.js, KayKit characters)
-- Both read the same `agents.json`. Browsers without WebGL are sent back to `/` from `/3d/`.
+- `/` is the 3D office (three.js, KayKit characters), the default
+- `/2d/` is the pixel-art office (plain canvas, no dependencies)
+- Both read the same `agents.json`. Browsers without WebGL are sent to `/2d/` automatically.
 
 ## Run locally
 
@@ -63,8 +63,8 @@ The 2D page carries a copy of the config as a fallback. If you edit `agents.json
 ## Layout
 
 ```
-index.html, js/office2d.js     2D office (home page)
-3d/index.html, js/office3d.js  3D office
+index.html, js/office3d.js     3D office (home page)
+2d/index.html, js/office2d.js  2D office
 agents.json                    the roster, shared by both
 assets/                        KayKit characters, animations, props
 vendor/                        three.js 0.170.0 (bundled, no CDN)

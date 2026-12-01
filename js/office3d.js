@@ -25,7 +25,7 @@ function safeUrl(u){
 // No WebGL (old phones, locked-down browsers): send the visitor to the 2D office instead
 let renderer;
 try { renderer = new THREE.WebGLRenderer({antialias: true, alpha: true}) }
-catch { location.replace('/'); throw new Error('WebGL unavailable') }
+catch { location.replace('/2d/'); throw new Error('WebGL unavailable') }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
