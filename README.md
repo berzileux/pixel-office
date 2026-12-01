@@ -2,9 +2,9 @@
 
 [berzileux.space](https://berzileux.space): an office where every employee is a project I shipped. Click an agent to open its card, then visit the live site or the source.
 
-- `/` is the 3D office (three.js, KayKit characters)
-- `/2d/` is the pixel-art office (plain canvas, no dependencies)
-- Both read the same `agents.json`. Browsers without WebGL are sent to `/2d/` automatically.
+- `/` is the pixel-art office (plain canvas, no dependencies), the default
+- `/3d/` is the 3D office (three.js, KayKit characters)
+- Both read the same `agents.json`. Browsers without WebGL are sent back to `/` from `/3d/`.
 
 ## Run locally
 
@@ -63,8 +63,8 @@ The 2D page carries a copy of the config as a fallback. If you edit `agents.json
 ## Layout
 
 ```
-index.html, js/office3d.js     3D office
-2d/index.html, 2d/office2d.js  2D office
+index.html, js/office2d.js     2D office (home page)
+3d/index.html, js/office3d.js  3D office
 agents.json                    the roster, shared by both
 assets/                        KayKit characters, animations, props
 vendor/                        three.js 0.170.0 (bundled, no CDN)
@@ -82,13 +82,15 @@ One-time setup:
 PROJECT=romana-abc; REGION=us-central1
 gcloud artifacts repositories create cloud-run-source-deploy \
   --repository-format=docker --location=$REGION --project=$PROJECT   # skip if it exists
-# Keep only the 3 newest images so storage stays inside the free 0.5 GB
+# Keep only the 3 newest pixel-office images (other services in this repo are untouched)
 cat > /tmp/policy.json <<'JSON'
-[{"name":"keep-3","action":{"type":"Keep"},"mostRecentVersions":{"keepCount":3}},
- {"name":"delete-rest","action":{"type":"Delete"},"condition":{"tagState":"any"}}]
+[{"name":"keep-3-pixel-office","action":{"type":"Keep"},
+  "mostRecentVersions":{"packageNamePrefixes":["pixel-office"],"keepCount":3}},
+ {"name":"delete-old-pixel-office","action":{"type":"Delete"},
+  "condition":{"tagState":"any","packageNamePrefixes":["pixel-office"]}}]
 JSON
 gcloud artifacts repositories set-cleanup-policies cloud-run-source-deploy \
-  --location=$REGION --project=$PROJECT --policy=/tmp/policy.json --no-dry-run
+  --location=$REGION --project=$PROJECT --policy=/tmp/policy.json --dry-run   # check, then --no-dry-run
 ```
 
 Create a Cloud Build trigger on push to `main` using `cloudbuild.yaml`. Its service account needs `roles/run.admin`, `roles/iam.serviceAccountUser` and `roles/artifactregistry.writer`. Or deploy by hand:

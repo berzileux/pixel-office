@@ -25,7 +25,7 @@ function safeUrl(u){
 // No WebGL (old phones, locked-down browsers): send the visitor to the 2D office instead
 let renderer;
 try { renderer = new THREE.WebGLRenderer({antialias: true, alpha: true}) }
-catch { location.replace('2d/'); throw new Error('WebGL unavailable') }
+catch { location.replace('/'); throw new Error('WebGL unavailable') }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -33,13 +33,15 @@ stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
 const target = new THREE.Vector3(11, 0, 7);
-camera.position.copy(target).add(new THREE.Vector3(1, 1.05, 1).normalize().multiplyScalar(60));
+// Default view: whole room in frame, seen mostly from the front (azimuth ~20 deg, ~55 deg down)
+const AZ = 0.36, POLAR = 0.96;
+camera.position.copy(target).add(new THREE.Vector3(Math.sin(POLAR) * Math.sin(AZ), Math.cos(POLAR), Math.sin(POLAR) * Math.cos(AZ)).multiplyScalar(60));
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.copy(target);
 controls.enableDamping = true;
-controls.minZoom = 0.8; controls.maxZoom = 2.6;
+controls.minZoom = 0.7; controls.maxZoom = 3.2;
 controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.15;
-controls.minAzimuthAngle = 0.12; controls.maxAzimuthAngle = 1.45;
+controls.minAzimuthAngle = 0.05; controls.maxAzimuthAngle = 1.45;
 controls.screenSpacePanning = false;
 controls.addEventListener('change', () => { controls.target.x = THREE.MathUtils.clamp(controls.target.x, 3, 19); controls.target.z = THREE.MathUtils.clamp(controls.target.z, 2, 12); controls.target.y = 0 });
 
@@ -49,7 +51,7 @@ function resize(){
   stage.style.height = h + 'px';
   renderer.setSize(w, h, false);
   const aspect = w / h;
-  VIEW_H = aspect < 1 ? 20 : aspect < 1.4 ? 15.5 : 13.6;
+  VIEW_H = aspect < 1 ? 30 : aspect < 1.4 ? 23 : 19;
   camera.left = -VIEW_H * aspect / 2; camera.right = VIEW_H * aspect / 2; camera.top = VIEW_H / 2; camera.bottom = -VIEW_H / 2;
   camera.updateProjectionMatrix();
 }
@@ -293,9 +295,9 @@ const modelCache = {}, propCache = {};
 let clips = {};
 async function loadAssets(models, props, onStep){
   const jobs = [
-    ...models.map(m => async () => { modelCache[m] = await loader.loadAsync(`assets/characters/${m}.glb`) }),
-    ...['General', 'MovementBasic'].map(n => async () => { const g = await loader.loadAsync(`assets/animations/Rig_Medium_${n}.glb`); for (const c of g.animations) clips[c.name] = c }),
-    ...props.map(p => async () => { try { propCache[p] = (await loader.loadAsync(`assets/props/${p}.gltf`)).scene } catch { } })
+    ...models.map(m => async () => { modelCache[m] = await loader.loadAsync(`/assets/characters/${m}.glb`) }),
+    ...['General', 'MovementBasic'].map(n => async () => { const g = await loader.loadAsync(`/assets/animations/Rig_Medium_${n}.glb`); for (const c of g.animations) clips[c.name] = c }),
+    ...props.map(p => async () => { try { propCache[p] = (await loader.loadAsync(`/assets/props/${p}.gltf`)).scene } catch { } })
   ];
   let done = 0;
   await Promise.all(jobs.map(j => j().then(() => onStep(++done, jobs.length))));
@@ -577,7 +579,7 @@ async function boot(){
   buildRoom(); buildFurniture();
   for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) if (!blocked[z][x]) walkable.push([x, z]);
   let cfg;
-  try { const r = await fetch('agents.json', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); cfg = await r.json() }
+  try { const r = await fetch('/agents.json', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); cfg = await r.json() }
   catch (err){ loadingEl.textContent = 'Could not load agents.json'; console.error(err); return }
   site = cfg.site || {};
   if (site.subtitle) document.getElementById('subtitle').textContent = String(site.subtitle);
