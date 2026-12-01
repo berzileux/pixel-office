@@ -1,6 +1,6 @@
 # pixel-office
 
-My portfolio at [berzileux.space](https://berzileux.space): an office where every employee is a project I shipped. Click an agent to open its card, then visit the live site or the source.
+[berzileux.space](https://berzileux.space): an office where every employee is a project I shipped. Click an agent to open its card, then visit the live site or the source.
 
 - `/` is the 3D office (three.js, KayKit characters)
 - `/2d/` is the pixel-art office (plain canvas, no dependencies)
